@@ -1,0 +1,130 @@
+{
+  "q": 0.1,
+  "reps": 30,
+  "scenarios": {
+    "many exposure-only nulls": {
+      "params": {
+        "n": 300,
+        "p": 500,
+        "n_true": 10,
+        "n_alpha_only": 200,
+        "n_beta_only": 10,
+        "effect": 0.5,
+        "rho": 0.3
+      },
+      "methods": {
+        "marginal": {
+          "FDR": 0.2,
+          "FDR_se": 0.028,
+          "power": 0.663,
+          "mean_false_mediators": 2.17,
+          "any_false_rate": 0.767
+        },
+        "same-data": {
+          "FDR": 0.317,
+          "FDR_se": 0.023,
+          "power": 1.0,
+          "mean_false_mediators": 5.2,
+          "any_false_rate": 1.0
+        },
+        "split": {
+          "FDR": 0.034,
+          "FDR_se": 0.011,
+          "power": 0.857,
+          "mean_false_mediators": 0.33,
+          "any_false_rate": 0.267
+        },
+        "cross-fit": {
+          "FDR": 0.024,
+          "FDR_se": 0.009,
+          "power": 0.95,
+          "mean_false_mediators": 0.27,
+          "any_false_rate": 0.2
+        }
+      }
+    },
+    "correlated mediators": {
+      "params": {
+        "n": 400,
+        "p": 500,
+        "n_true": 10,
+        "n_alpha_only": 30,
+        "n_beta_only": 30,
+        "effect": 0.5,
+        "rho": 0.6
+      },
+      "methods": {
+        "marginal": {
+          "FDR": 0.365,
+          "FDR_se": 0.029,
+          "power": 0.503,
+          "mean_false_mediators": 3.17,
+          "any_false_rate": 0.933
+        },
+        "same-data": {
+          "FDR": 0.072,
+          "FDR_se": 0.012,
+          "power": 0.993,
+          "mean_false_mediators": 0.83,
+          "any_false_rate": 0.667
+        },
+        "split": {
+          "FDR": 0.047,
+          "FDR_se": 0.015,
+          "power": 0.577,
+          "mean_false_mediators": 0.33,
+          "any_false_rate": 0.3
+        },
+        "cross-fit": {
+          "FDR": 0.037,
+          "FDR_se": 0.011,
+          "power": 0.713,
+          "mean_false_mediators": 0.33,
+          "any_false_rate": 0.3
+        }
+      }
+    },
+    "no true mediators": {
+      "params": {
+        "n": 300,
+        "p": 500,
+        "n_true": 0,
+        "n_alpha_only": 100,
+        "n_beta_only": 100,
+        "effect": 0.5,
+        "rho": 0.3
+      },
+      "methods": {
+        "marginal": {
+          "FDR": 0.267,
+          "FDR_se": 0.081,
+          "power": null,
+          "mean_false_mediators": 0.3,
+          "any_false_rate": 0.267
+        },
+        "same-data": {
+          "FDR": 0.7,
+          "FDR_se": 0.084,
+          "power": null,
+          "mean_false_mediators": 2.53,
+          "any_false_rate": 0.7
+        },
+        "split": {
+          "FDR": 0.033,
+          "FDR_se": 0.033,
+          "power": null,
+          "mean_false_mediators": 0.03,
+          "any_false_rate": 0.033
+        },
+        "cross-fit": {
+          "FDR": 0.033,
+          "FDR_se": 0.033,
+          "power": null,
+          "mean_false_mediators": 0.03,
+          "any_false_rate": 0.033
+        }
+      }
+    }
+  },
+  "runtime_s": 153.7
+}
