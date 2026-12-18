@@ -1,7 +1,7 @@
 # mediation-stress-test
 
 Stress tests for **high-dimensional mediation analysis**: exposure X → hundreds of candidate mediators M (e.g. methylation sites, metabolites, gene expression) → outcome Y.
-The question every such study asks is *"which mediators carry the effect of X on Y?"* — and the common pipelines answer it with far more false discoveries than they report.
+The goal is to find which mediators carry the effect of X on Y. Common pipelines can report many more false discoveries than their nominal FDR suggests.
 
 Everything is simulated, so the true mediators are known and each method's **false discovery rate (FDR)** and **power** can be measured exactly.
 
@@ -18,7 +18,7 @@ A mediator is real only if X affects it (α ≠ 0) **and** it affects Y given X 
 
 Simulation (`medst/simulate.py`): standardised exposure, two observed confounders, block-correlated mediator noise (blocks of 10, correlation ρ), direct effect of X on Y.
 
-## Results (target FDR q = 0.10, 30 replicates per cell, `python run_all.py`)
+## Results (target FDR q = 0.10, 30 replicates per cell)
 
 | scenario | method | FDR | power |
 |---|---|---|---|
@@ -37,20 +37,23 @@ Simulation (`medst/simulate.py`): standardised exposure, two observed confounder
 
 ![FDR and power](results/fdr_power.png)
 
-**Take-aways**
+**What the results show**
 1. Testing one mediator at a time ignores the other mediators, so correlated neighbours of a real mediator are reported too (FDR 0.37 at a nominal 0.10).
 2. Selecting with the lasso and then testing on the same samples gives p-values that are far too small. With **no** real mediators, 70% of runs still report at least one.
 3. Sample splitting restores FDR control; cross-fitting recovers most of the power that a single split loses.
-4. No method is free: in the correlated setting, honest methods find only 58–71% of the real mediators at n = 400.
+4. FDR control costs power: in the correlated setting, split and cross-fit find 58–71% of the real mediators at n = 400.
 
 ## Limitations / next steps
 - Linear models, Gaussian noise, continuous exposure and outcome. Binary outcomes, survival and exposure–mediator interaction are not covered.
 - The max-p (joint significance) test is conservative under the composite null; the Dai–Stanford–LeBlanc mixture correction or DACT would add power.
 - Unmeasured mediator–outcome confounding is not simulated; that breaks every method here and needs sensitivity analysis.
 
-## Run
+## Reproducing the results
+
 ```bash
-pip install -e .
-pytest -q          # 5 tests
-python run_all.py  # ~3 minutes, writes results/
+pip install -e . pytest
+pytest -q
+python run_all.py
 ```
+
+`run_all.py` runs every scenario and method (about 2 minutes on a CPU) and writes `results/results.json` and the figure.
